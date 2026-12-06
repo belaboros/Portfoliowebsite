@@ -1,0 +1,12 @@
+---
+import Page from '../layouts/Page.astro';
+import { url } from '../lib/site';
+---
+
+<Page title="Page not found">
+  <div class="hero">
+    <h1>Page not found</h1>
+    <p>This address does not exist on the website.</p>
+    <a class="btn" href={url()}>Go to the home page</a>
+  </div>
+</Page>

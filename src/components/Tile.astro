@@ -1,0 +1,79 @@
+---
+import type { Portfolio } from '../lib/portfolios';
+import { url } from '../lib/site';
+
+interface Props {
+  portfolio: Portfolio;
+}
+const { slug, data } = Astro.props.portfolio;
+const path = `portfolios/${slug}`;
+const cover = url(`${path}/${data.cover.src}`);
+---
+
+<li class="tile">
+  <div class="media">
+    {
+      data.preview ? (
+        <>
+          <video
+            src={url(`${path}/${data.preview}`)}
+            poster={cover}
+            aria-label={data.cover.alt}
+            muted
+            loop
+            playsinline
+            preload="none"
+          />
+          <button type="button" hidden data-paused data-title={data.title}>
+            <svg class="pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z" /></svg>
+            <svg class="play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z" /></svg>
+          </button>
+        </>
+      ) : (
+        <img src={cover} alt={data.cover.alt} />
+      )
+    }
+  </div>
+  <div class="tile-text">
+    <h2><a href={url(`${path}/`)}>{data.title}</a></h2>
+    <p class="domain muted">{data.domain}</p>
+    <p class="muted">{data.summary}</p>
+  </div>
+</li>
+
+<script>
+  // Plays each preview while its tile is visible, unless the visitor paused it or prefers
+  // reduced motion. Without JavaScript the cover image stays.
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  for (const button of document.querySelectorAll<HTMLButtonElement>('.tile button')) {
+    const video = button.parentElement!.querySelector('video')!;
+    let wanted = !reducedMotion;
+    let visible = false;
+
+    const update = () => {
+      // The browser may refuse to play, for example to save power. The button then offers it.
+      if (wanted && visible) video.play().catch(() => {});
+      else video.pause();
+    };
+    const label = () => {
+      button.toggleAttribute('data-paused', video.paused);
+      button.setAttribute('aria-label', `${video.paused ? 'Play' : 'Pause'} preview: ${button.dataset.title}`);
+    };
+
+    button.addEventListener('click', () => {
+      wanted = video.paused;
+      update();
+    });
+    video.addEventListener('play', label);
+    video.addEventListener('pause', label);
+    label();
+    button.hidden = false;
+
+    // Any visible part counts, so the button always works when the visitor can see it.
+    new IntersectionObserver((entries) => {
+      visible = entries.at(-1)!.isIntersecting;
+      update();
+    }).observe(video);
+  }
+</script>

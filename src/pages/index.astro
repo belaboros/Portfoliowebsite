@@ -1,0 +1,25 @@
+---
+import Tile from '../components/Tile.astro';
+import Page from '../layouts/Page.astro';
+import { getPortfolios } from '../lib/portfolios';
+import { getSite } from '../lib/site';
+
+const site = await getSite();
+const portfolios = await getPortfolios();
+---
+
+<Page>
+  <div class="hero fade">
+    <h1>{site.headline}</h1>
+    <p>{site.intro}</p>
+  </div>
+  {
+    portfolios.length > 0 ? (
+      <ul class="tiles fade later" role="list">
+        {portfolios.map((portfolio) => <Tile portfolio={portfolio} />)}
+      </ul>
+    ) : (
+      <p class="empty">Portfolios are coming soon</p>
+    )
+  }
+</Page>

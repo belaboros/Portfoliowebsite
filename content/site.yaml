@@ -1,0 +1,6 @@
+# The name, headline and intro on the home page.
+name: Bela Boros
+headline: Mock web apps you can try yourself
+intro: I'm Bela Boros. I design small interactive apps for different business domains. Pick one and click through it.
+# Full address, such as https://www.linkedin.com/in/…. Leave empty for no link in the menu.
+linkedin:

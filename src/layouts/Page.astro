@@ -1,0 +1,35 @@
+---
+import Head from '../components/Head.astro';
+import { getSite, url } from '../lib/site';
+
+interface Props {
+  /** Title of the page. The home page has none and shows the headline. */
+  title?: string;
+}
+const { title } = Astro.props;
+const site = await getSite();
+---
+
+<!doctype html>
+<html lang="en">
+  <Head title={title ? `${title} | ${site.name}` : `${site.name}: ${site.headline}`} />
+  <body>
+    <header class="wrap menu">
+      <a class="name" href={url()}>{site.name}</a>
+      <nav aria-label="Main">
+        <a href={url()}>Portfolios</a>
+        {
+          site.linkedin && (
+            <a href={site.linkedin} target="_blank" rel="noopener">
+              LinkedIn<span class="visually-hidden"> (opens in a new tab)</span>
+            </a>
+          )
+        }
+      </nav>
+    </header>
+    <main class="wrap">
+      <slot />
+    </main>
+    <footer class="wrap">{site.name}</footer>
+  </body>
+</html>

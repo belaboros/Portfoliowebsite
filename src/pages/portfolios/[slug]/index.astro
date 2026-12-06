@@ -1,0 +1,70 @@
+---
+import type { InferGetStaticPropsType } from 'astro';
+import { render } from 'astro:content';
+import Page from '../../../layouts/Page.astro';
+import { getPortfolios } from '../../../lib/portfolios';
+import { url } from '../../../lib/site';
+
+export async function getStaticPaths() {
+  const portfolios = await getPortfolios();
+  return portfolios.map((portfolio) => ({ params: { slug: portfolio.slug }, props: { portfolio } }));
+}
+
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+const { slug, data, entry } = Astro.props.portfolio;
+const { Content } = await render(entry);
+const file = (path: string) => url(`portfolios/${slug}/${path}`);
+---
+
+<Page title={data.title}>
+  <div class="intro fade">
+    <div>
+      <p class="domain muted">{data.domain}</p>
+      <h1>{data.title}</h1>
+    </div>
+    <div class="desc">
+      <Content />
+      <p class="narrow-note">This mock app works best on a larger screen.</p>
+      <a class="btn" href={file('demo/')}>Open the mock app</a>
+    </div>
+  </div>
+
+  {
+    data.screenshots.length > 0 && (
+      <section class="fade later">
+        <h2>Screenshots</h2>
+        <div class="shots">
+          {data.screenshots.map((shot) => (
+            <figure>
+              <img src={file(shot.src)} alt={shot.alt} />
+              <figcaption>{shot.caption}</figcaption>
+            </figure>
+          ))}
+        </div>
+      </section>
+    )
+  }
+
+  {
+    data.videos.length > 0 && (
+      <section>
+        <h2>See it in use</h2>
+        <div class="videos">
+          {data.videos.map((video) => (
+            <figure>
+              <video
+                src={file(video.src)}
+                poster={video.poster ? file(video.poster) : undefined}
+                aria-label={`Video: ${video.caption}`}
+                controls
+                playsinline
+                preload="metadata"
+              />
+              <figcaption>{video.caption}</figcaption>
+            </figure>
+          ))}
+        </div>
+      </section>
+    )
+  }
+</Page>

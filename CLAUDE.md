@@ -18,4 +18,19 @@ Each feature has a folder `docs/specs/NNNN-slug/` holding `spec.md` (what and wh
 
 ## Commands
 
-The tech stack is not chosen yet. The first plan decides it, and implementing that plan replaces this paragraph with the commands to run, build, lint and test, including how to run a single test.
+Astro 7 static site, TypeScript, Node 26 (`.nvmrc`). Run `npm ci` once, and `npx playwright install` for the test browsers.
+
+| Command | Use |
+|---------|-----|
+| `npm run dev` | Dev server at http://localhost:4321/Portfoliowebsite/ |
+| `npm run build` | Check the content and build into `dist/` |
+| `npm run preview` | Serve the built `dist/` |
+| `npm run lint` | Type check with `astro check` |
+| `npm test` | All tests: `test:build`, then `test:e2e` |
+| `npm run test:build` | Build tests in `tests/build/` (Node's test runner) |
+| `npm run test:e2e` | Browser tests in `tests/e2e/` (Playwright; Chromium, Firefox, WebKit) |
+
+A single test:
+
+- `node --test --test-name-pattern="cover" tests/build/content.test.ts`
+- `npx playwright test tests/e2e/home.spec.ts --project=chromium -g "order"`
