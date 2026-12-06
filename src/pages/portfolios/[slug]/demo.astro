@@ -1,0 +1,32 @@
+---
+import type { InferGetStaticPropsType } from 'astro';
+import Head from '../../../components/Head.astro';
+import { getPortfolios } from '../../../lib/portfolios';
+import { getSite, url } from '../../../lib/site';
+
+export async function getStaticPaths() {
+  const portfolios = await getPortfolios();
+  return portfolios.map(({ slug, data }) => ({ params: { slug }, props: { title: data.title } }));
+}
+
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+const { slug } = Astro.params;
+const { title } = Astro.props;
+const site = await getSite();
+---
+
+<!doctype html>
+<html lang="en">
+  <Head title={`Mock app: ${title} | ${site.name}`} />
+  <body class="demo">
+    <header class="bar">
+      <a href={url(`portfolios/${slug}/`)}><span aria-hidden="true">← </span>Back to details</a>
+      <h1>{title}</h1>
+    </header>
+    {/* Without allow-top-navigation, a link in the mock app can't replace the page and remove the bar. */}
+    <iframe
+      src={url(`portfolios/${slug}/app/index.html`)}
+      title={`Mock app: ${title}`}
+      sandbox="allow-scripts allow-same-origin allow-forms allow-modals allow-popups"></iframe>
+  </body>
+</html>
