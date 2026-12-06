@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Bela Boros: interactive portfolios</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="wrap menu"><a class="name" href="index.html">Bela Boros</a><nav><a href="index.html">Portfolios</a></nav></header>
+<main class="wrap">
+  <div class="hero fade">
+    <h1>Mock web apps you can try yourself</h1>
+    <p>I'm Bela Boros. I design small interactive apps for different business domains. Pick one and click through it.</p>
+  </div>
+  <ul class="tiles fade later" id="tiles">
+    <li><a class="tile" href="portfolio.html">
+      <div class="media"><video id="preview" src="media/preview.webm" poster="media/list.png" muted loop playsinline preload="metadata" aria-hidden="true" tabindex="-1"></video></div>
+      <div class="tile-text"><span class="muted">E-commerce</span><h2>Lamp shop (sample)</h2><p class="muted">Browse a small lamp collection, open a product and fill a cart.</p></div>
+    </a></li>
+    <li><div class="tile placeholder"><div class="media">Cover image</div><div class="tile-text"><span class="muted">Business domain</span><h2>Your second portfolio</h2><p class="muted">Placeholder to show the layout. It does not open.</p></div></div></li>
+    <li><div class="tile placeholder"><div class="media">Cover image</div><div class="tile-text"><span class="muted">Business domain</span><h2>Your third portfolio</h2><p class="muted">Placeholder to show the layout. It does not open.</p></div></div></li>
+  </ul>
+</main>
+<footer class="wrap">Bela Boros</footer>
+<script>
+  if (location.search === '?empty') document.getElementById('tiles').outerHTML = '<p class="empty">Portfolios are coming soon</p>';
+  const v = document.getElementById('preview');
+  if (v && !matchMedia('(prefers-reduced-motion: reduce)').matches) v.play().catch(() => {});
+</script>
+</body></html>
