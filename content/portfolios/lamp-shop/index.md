@@ -1,5 +1,4 @@
 ---
-title: Lamp shop (sample)
 domain: E-commerce
 summary: Browse a small lamp collection, open a product and fill a cart.
 order: 1
