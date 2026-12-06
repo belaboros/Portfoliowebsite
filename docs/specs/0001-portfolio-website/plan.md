@@ -1,6 +1,6 @@
 # Plan 0001: Portfolio website
 
-Status: Approved <!-- Draft | Approved | Done -->
+Status: Done <!-- Draft | Approved | Done -->
 Spec: [spec.md](spec.md)
 
 ## Approach
@@ -125,4 +125,4 @@ Made in this plan:
 
 After `/spec-review`, each step with Bela's go-ahead:
 
-- [ ] 9. Publish. Allow `main` to deploy in the `github-pages` environment, which currently allows only `gh-pages`. Set the Pages source to GitHub Actions. Merge to `main`, then do the live checks (AC1, AC14, AC21). The live site replaces the prototype at the same address. Set the spec and plan to Done afterwards.
+- [x] 9. Publish. Allow `main` to deploy in the `github-pages` environment, which currently allows only `gh-pages`. Set the Pages source to GitHub Actions. Merge to `main`, then do the live checks (AC1, AC14, AC21). The live site replaces the prototype at the same address. Set the spec and plan to Done afterwards.

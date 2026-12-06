@@ -1,6 +1,6 @@
 # 0001: Portfolio website
 
-Status: Approved <!-- Draft | Approved | Done -->
+Status: Done <!-- Draft | Approved | Done -->
 Date: 2026-12-06
 
 ## Problem
